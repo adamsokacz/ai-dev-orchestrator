@@ -1,0 +1,52 @@
+title: '[sharp_frames] Sharp-frames selection pipeline #0326'
+category: sharp_frames
+description: 'Implement and verify scope for sharp frames.
+
+  Ensure Windows support. Integrate with PyQt actions and headless CLI.
+
+  This task is part of the end-to-end pipeline from video to PLY and parameter comparison.'
+acceptance_criteria:
+- All steps reproducible via CLI and via PyQt actions
+- All logs written to run_artifacts with timestamps
+- Unit tests added and pass on Windows
+- Removes duplicates within 1% threshold
+- Saves keyframes with EXIF-like sidecar
+priority: critical
+estimated_hours: 7
+complexity: medium
+security_level: none
+dependencies:
+- video_ingest
+artifacts:
+- logs/run.jsonl
+- reports/task_0326.md
+review_checklist:
+  security:
+  - No elevation prompts without need
+  - Downloaded binaries hashed and verified
+  - Paths and filenames sanitized
+  code_quality:
+  - Type hints added where practical
+  - No blocking I/O on UI thread
+  - No global mutable state for core services
+  functionality:
+  - Acceptance criteria satisfied
+  - Edge cases documented and tested
+  - User-facing errors are actionable
+review_guidelines:
+  minimum_rating: 85
+  critical_issues:
+  - Unverified downloads
+  - Data loss without explicit user consent
+  - Silent failures without logs
+  - Blocking UI operations over 100ms
+  rating_criteria:
+    90-100: Excellent - Exceeds all requirements
+    80-89: Good - Meets requirements, small gaps
+    70-79: Acceptable - Improvements needed
+    60-69: Needs Work - Significant gaps
+    <60: Reject - Major issues
+  reviewer_notes:
+  - Verify deterministic outputs
+  - Validate parameter bounds
+  - Inspect failure paths and rollback

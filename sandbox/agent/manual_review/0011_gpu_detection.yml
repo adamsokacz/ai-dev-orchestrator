@@ -1,0 +1,57 @@
+title: '[gpu_detection] GPU and CUDA detection #0011'
+category: gpu_detection
+description: 'Implement and verify scope for gpu detection.
+
+  Ensure Windows support. Integrate with PyQt actions and headless CLI.
+
+  This task is part of the end-to-end pipeline from video to PLY and parameter comparison.'
+acceptance_criteria:
+- All steps reproducible via CLI and via PyQt actions
+- All logs written to run_artifacts with timestamps
+- Unit tests added and pass on Windows
+- Detects CUDA version and VRAM
+- Graceful CPU fallback
+priority: critical
+estimated_hours: 5
+complexity: medium
+security_level: low
+dependencies:
+- program_setup
+artifacts:
+- logs/run.jsonl
+- reports/task_0011.md
+review_checklist:
+  security:
+  - No elevation prompts without need
+  - Downloaded binaries hashed and verified
+  - Paths and filenames sanitized
+  code_quality:
+  - Type hints added where practical
+  - No blocking I/O on UI thread
+  - No global mutable state for core services
+  functionality:
+  - Acceptance criteria satisfied
+  - Edge cases documented and tested
+  - User-facing errors are actionable
+review_guidelines:
+  minimum_rating: 85
+  critical_issues:
+  - Unverified downloads
+  - Data loss without explicit user consent
+  - Silent failures without logs
+  - Blocking UI operations over 100ms
+  rating_criteria:
+    90-100: Excellent - Exceeds all requirements
+    80-89: Good - Meets requirements, small gaps
+    70-79: Acceptable - Improvements needed
+    60-69: Needs Work - Significant gaps
+    <60: Reject - Major issues
+  reviewer_notes:
+  - Verify deterministic outputs
+  - Validate parameter bounds
+  - Inspect failure paths and rollback
+
+# review:
+#   by: dev_20241201_001
+#   rating: 95
+#   comment: Excellent implementation that exceeds all requirements. Comprehensive test coverage (26 tests), robust error handling, proper Windows support, and excellent code quality. All acceptance criteria met with CLI and PyQt integration. Multi-method GPU detection (nvidia-smi/nvcc), smart memory-based recommendations, graceful CPU fallback, and comprehensive logging. Minor improvements possible: AMD GPU support and multi-GPU load balancing.

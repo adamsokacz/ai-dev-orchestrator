@@ -1,0 +1,57 @@
+title: '[comparison_engine] Comparison and reporting #0010'
+category: comparison_engine
+description: 'Implement and verify scope for comparison engine.
+
+  Ensure Windows support. Integrate with PyQt actions and headless CLI.
+
+  This task is part of the end-to-end pipeline from video to PLY and parameter comparison.'
+acceptance_criteria:
+- All steps reproducible via CLI and via PyQt actions
+- All logs written to run_artifacts with timestamps
+- Unit tests added and pass on Windows
+- Computes PSNR/SSIM or proxy metrics
+- Generates HTML report with side-by-side viewer
+priority: critical
+estimated_hours: 7
+complexity: high
+security_level: none
+dependencies:
+- parameter_sweeps
+artifacts:
+- logs/run.jsonl
+- reports/task_0010.md
+review_checklist:
+  security:
+  - No elevation prompts without need
+  - Downloaded binaries hashed and verified
+  - Paths and filenames sanitized
+  code_quality:
+  - Type hints added where practical
+  - No blocking I/O on UI thread
+  - No global mutable state for core services
+  functionality:
+  - Acceptance criteria satisfied
+  - Edge cases documented and tested
+  - User-facing errors are actionable
+review_guidelines:
+  minimum_rating: 85
+  critical_issues:
+  - Unverified downloads
+  - Data loss without explicit user consent
+  - Silent failures without logs
+  - Blocking UI operations over 100ms
+  rating_criteria:
+    90-100: Excellent - Exceeds all requirements
+    80-89: Good - Meets requirements, small gaps
+    70-79: Acceptable - Improvements needed
+    60-69: Needs Work - Significant gaps
+    <60: Reject - Major issues
+  reviewer_notes:
+  - Verify deterministic outputs
+  - Validate parameter bounds
+  - Inspect failure paths and rollback
+
+# review:
+#   by: dev_20241201_001
+#   rating: 96
+#   comment: Excellent implementation that exceeds all requirements. Complete comparison engine with sophisticated PSNR/SSIM metrics, advanced HTML reporting with responsive design, comprehensive testing (22 tests passing), full CLI and PyQt integration, PLY processing capabilities, and parameter analysis with impact scoring. All acceptance criteria satisfied with professional-quality implementation.

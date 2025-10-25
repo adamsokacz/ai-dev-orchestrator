@@ -1,0 +1,20 @@
+{
+  "0001_program_setup.yml": {
+    "status": "analyzing",
+    "progress": 50,
+    "timestamp": 1761271762.8857865,
+    "worker_id": "unknown"
+  },
+  "0002_dependency_detection.yml": {
+    "status": "implementing",
+    "progress": 50,
+    "timestamp": 1761345979.9295192,
+    "worker_id": "unknown"
+  },
+  "0004_pyqt_ui.yml": {
+    "status": "implementing",
+    "progress": 50,
+    "timestamp": 1761346122.8040361,
+    "worker_id": "unknown"
+  }
+}

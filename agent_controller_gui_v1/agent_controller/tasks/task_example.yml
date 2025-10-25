@@ -1,0 +1,97 @@
+
+title: Create a Simple Calculator API
+description: |
+  Create a REST API for a basic calculator that supports addition, subtraction, 
+  multiplication, and division operations. This is a straightforward development
+  task to demonstrate the agent workflow system.
+
+acceptance_criteria:
+  # Basic Functionality Requirements
+  - API endpoint accepts two numbers and an operation
+  - Supports four operations: add, subtract, multiply, divide
+  - Returns the calculated result in JSON format
+  - Handles division by zero with appropriate error message
+  - Input validation for numeric values
+
+  # API Requirements
+  - RESTful endpoint: POST /calculate
+  - Request format: {"a": number, "b": number, "operation": "add|subtract|multiply|divide"}
+  - Response format: {"result": number} or {"error": "message"}
+  - HTTP status codes: 200 for success, 400 for bad request, 500 for server error
+
+  # Code Quality Requirements
+  - Clean, readable code with proper comments
+  - Error handling for invalid inputs
+  - Input validation and sanitization
+  - Follows language-specific best practices
+
+  # Testing Requirements
+  - Unit tests for all operations
+  - Test cases for edge cases (division by zero, negative numbers)
+  - Integration test for the API endpoint
+  - Test with various input combinations
+
+  # Documentation Requirements
+  - Clear API documentation
+  - Example requests and responses
+  - Error handling documentation
+
+  # Workspace Development Rules
+  - **ONLY develop code in the `agent/workspace/` directory**
+  - **DO NOT modify files outside the workspace**
+  - **Create all new files in the workspace**
+  - **Test your implementation in the workspace**
+
+priority: medium
+estimated_hours: 4
+complexity: low
+dependencies: []
+
+review_checklist:
+  functionality:
+    - [ ] All four operations work correctly
+    - [ ] Division by zero handled properly
+    - [ ] Input validation implemented
+    - [ ] API returns proper JSON responses
+    - [ ] Error handling is comprehensive
+
+  code_quality:
+    - [ ] Code is clean and readable
+    - [ ] Proper error handling
+    - [ ] Input validation implemented
+    - [ ] Follows best practices
+    - [ ] Adequate comments and documentation
+
+  testing:
+    - [ ] Unit tests cover all operations
+    - [ ] Edge cases tested (division by zero, negative numbers)
+    - [ ] API integration test passes
+    - [ ] Various input combinations tested
+
+  workspace_compliance:
+    - [ ] All code developed in workspace/ directory
+    - [ ] No modifications outside workspace
+    - [ ] Main project files untouched
+
+review_guidelines:
+  minimum_rating: 70
+  critical_issues:
+    - Division by zero not handled (automatic rejection)
+    - Code outside workspace directory (automatic rejection)
+    - No input validation (automatic rejection)
+    - API doesn't work (automatic rejection)
+  
+  rating_criteria:
+    90-100: "Excellent - Exceeds requirements, exceptional quality"
+    80-89:  "Good - Meets all requirements, minor improvements suggested"
+    70-79:  "Acceptable - Meets requirements, some improvements needed"
+    60-69:  "Needs Work - Missing some requirements, significant improvements needed"
+    <60:    "Reject - Major issues, does not meet requirements"
+
+  reviewer_notes:
+    - Verify all operations work correctly
+    - Check that division by zero is handled
+    - Ensure input validation is implemented
+    - Confirm code is only in workspace directory
+    - Validate API returns proper JSON format
+    - Check that error messages are clear and helpful
